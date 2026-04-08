@@ -2,6 +2,7 @@
   "extends": "./node_modules/pcf-scripts/tsconfig_base.json",
   "compilerOptions": {
     "allowSyntheticDefaultImports": true,
+    "ignoreDeprecations": "5.0",
     "types": ["powerapps-component-framework"]
   }
 }

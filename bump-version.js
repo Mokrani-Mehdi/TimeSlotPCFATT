@@ -3,8 +3,8 @@ const path = require('path');
 const xml2js = require('xml2js');
 
 // File paths
-const manifestPath = path.join(__dirname, 'TimeSlotsComponent', 'ControlManifest.Input.xml');
-const solutionPath = path.join(__dirname, 'TimeSlotsSolution', 'src', 'Other', 'Solution.xml');
+const manifestPath = path.join(__dirname, 'ATTTimeSlotsComponent', 'ControlManifest.Input.xml');
+const solutionPath = path.join(__dirname, 'ATTTimeSlotsSolution', 'src', 'Other', 'Solution.xml');
 
 const parser = new xml2js.Parser();
 const builder = new xml2js.Builder();

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <manifest>
-  <control namespace="ATTTimeSlotsComponent" constructor="ATTTimeSlotsComponent" version="1.0.38" display-name-key="ATTTimeSlotsComponent" description-key="ATTTimeSlotsComponent description" control-type="virtual">
+  <control namespace="ATTTimeSlotsComponent" constructor="ATTTimeSlotsComponent" version="1.0.2" display-name-key="ATTTimeSlotsComponent" description-key="ATTTimeSlotsComponent description" control-type="virtual">
     <external-service-usage enabled="false"/>
     <property name="specificSchedules" display-name-key="SpecificSchedules" description-key="Specific schedules data" of-type="Multiple" usage="input" required="true"/>
     <property name="weeks" display-name-key="Weeks" description-key="Weeks data" of-type="Multiple" usage="input" required="true"/>

@@ -144,7 +144,7 @@
 
 /* Adjust grid layout when key holder column is present */
 .TS-time-slot-row.TS-with-keyholder {
-  grid-template-columns: 2fr 2fr 160px 100px auto
+  grid-template-columns: 2fr 2fr 130px 130px auto
 }
 
 .TS-time-slot-row:hover {

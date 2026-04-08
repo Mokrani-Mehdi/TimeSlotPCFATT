@@ -370,32 +370,25 @@ const [modalState, setModalState] = useState<{
           expectedValue: "> 0",
         });
       } 
-      // else {
-      //   if (!isPercentageSumValid(slots)) {
-      //     percentageSumIssues++;
-      //     const sum = slots.reduce(
-      //       (total, slot) => total + slot.ava_assignmentratio,
-      //       0
-      //     );
-      //     const errorMessage = `${getTextLabel(
-      //       LabelKeys.INVALID_PERCENTAGE_SUM_MSG
-      //     )} (${sum}%)`;
-      //     errorDetails.push(
-      //       `Context ${contextInfo.contextName} on ${contextInfo.day}: ${errorMessage}`
-      //     );
-
-      //     detailedErrors.push({
-      //       contextId: contextInfo.contextId,
-      //       contextName: contextInfo.contextName,
-      //       day: contextInfo.day,
-      //       errorType: getTextLabel(LabelKeys.INVALID_PERCENTAGE),
-      //       errorMessage,
-      //       currentValue: sum,
-      //       expectedValue: 100,
-      //     });
-      //   }
-      // }
+      else if (slots.length > 1) {
+    // ← new check
+    const errorMessage = `Too many time slots defined (${slots.length}), only 1 is allowed per day`;
+    errorDetails.push(
+      `Context ${contextInfo.contextName} on ${contextInfo.day}: ${errorMessage}`
+    );
+    detailedErrors.push({
+      contextId: contextInfo.contextId,
+      contextName: contextInfo.contextName,
+      day: contextInfo.day,
+      errorType: "Duplicate time slots",
+      errorMessage,
+      currentValue: slots.length,
+      expectedValue: 1,
     });
+    // count each extra slot as its own error so totalErrors reflects reality
+    emptyDaySlots += slots.length - 1;
+  }
+});
 
     filteredSlots.forEach((slot) => {
       const contextName = getContextName(slot.weekID);
@@ -508,7 +501,7 @@ const [modalState, setModalState] = useState<{
           s.weekID === depId && s.day === localizedDayName && !s.IsDeleted
       );
 
-      if (daySlots.length === 0 ) return "red";
+      if (daySlots.length === 0 || daySlots.length > 1  ) return "red";
       if(!daySlots.some((s) => s.isWorking))  return "gray";
       const percentageValid = true; // isPercentageSumValid(daySlots);
       const lunchValid =
