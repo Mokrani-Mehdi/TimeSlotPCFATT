@@ -12,6 +12,7 @@ import {
   SpecificScheduleReferential,
   Labels,
 } from "../../models";
+// @ts-ignore
 import "./bulkCreateModal.css";
 import {
   getFullDays, // Add this import
@@ -31,6 +32,8 @@ interface BulkCreateModalProps {
   onClose: () => void;
   weeks: Week[];
   store: Store;
+  currentTimeSlots: TimeSlot[];
+
   specificSchedules: SpecificScheduleReferential[];
   isKeyHolder: boolean;
   daySlices: DaySlice[];
@@ -61,7 +64,7 @@ const BulkCreateModal: React.FC<BulkCreateModalProps> = ({
   currentSpecificSchedules = [],
   isKeyHolder,
   labels: labelsProp,
-
+  currentTimeSlots = [],
   onSave,
 }) => {
   const [formData, setFormData] = useState<BulkCreateFormData>({
@@ -76,7 +79,7 @@ const BulkCreateModal: React.FC<BulkCreateModalProps> = ({
       ...DEFAULT_LABELS,
       ...labelsProp,
     }),
-    [labelsProp]
+    [labelsProp],
   );
   const getTextLabel = (key: LabelKeys, fallback?: string) => {
     return getLabel(labels, key, fallback);
@@ -91,23 +94,36 @@ const BulkCreateModal: React.FC<BulkCreateModalProps> = ({
   useEffect(() => {
     if (isOpen) {
       setFormData({
-        selectedDepartment:weeks[0]?.id || "",
+        selectedDepartment: weeks[0]?.id || "",
         selectedDays: [],
         selectedSchedule: specificSchedules[0]?.id || "",
         selectedDaySlice: "",
         assignmentRatio: 100,
       });
       setValidationErrors({});
-      setTimeSlots([]);
+      setTimeSlots([
+        {
+          TempId: uuidv4(),
+          ava_specificscheduleReferentialId: specificSchedules[0]?.id || "",
+          ava_starttime: specificSchedules[0]?.startTime || "",
+          ava_endtime: specificSchedules[0]?.endTime || "",
+          DaySliceId: null,
+          isWorking: true,
+          DaySliceRank: null,
+          isKeyHolder: false,
+          storeId: store?.id || "",
+          IsUpdated: true,
+          IsDeleted: false,
+          IsCreated: true,
+        },
+      ]);
     }
   }, [isOpen]);
 
   // Get available skills based on selected department
-const sortedWeeks = useMemo(() => {
+  const sortedWeeks = useMemo(() => {
     return [...weeks].sort((a, b) => a.name.localeCompare(b.name));
   }, [weeks]);
-
-
 
   const updateTimeSlot = (id: string, field: keyof TimeSlot, value: any) => {
     setTimeSlots((slots) =>
@@ -119,8 +135,8 @@ const sortedWeeks = useMemo(() => {
               IsUpdated: true,
               IsDeleted: slot.IsDeleted,
             }
-          : slot
-      )
+          : slot,
+      ),
     );
   };
   const removeTimeSlot = (id: string) => {
@@ -140,8 +156,8 @@ const sortedWeeks = useMemo(() => {
                 ava_starttime: schedule.startTime,
                 ava_endtime: schedule.endTime,
               }
-            : slot
-        )
+            : slot,
+        ),
       );
     }
   };
@@ -160,8 +176,6 @@ const sortedWeeks = useMemo(() => {
     if (!formData.selectedDepartment) {
       errors.department = getTextLabel(LabelKeys.Week_REQUIRED);
     }
-
-   
 
     if (formData.assignmentRatio <= 0 || formData.assignmentRatio > 100) {
       errors.ratio = getTextLabel(LabelKeys.ASSIGNMENT_RATIO_INVALID);
@@ -192,30 +206,38 @@ const sortedWeeks = useMemo(() => {
     if (!validateForm()) return;
 
     const newTimeSlots: TimeSlot[] = [];
-    let counter = 0;
 
     formData.selectedDays.forEach((dayName) => {
-      const englishDayName = getEnglishDayName(dayName);
+      // Skip if this week+day already has an active timeslot
+      const alreadyExists = currentTimeSlots.some(
+        (s) =>
+          s.day === dayName &&
+          s.weekID === formData.selectedDepartment &&
+          !s.IsDeleted,
+      );
+      if (alreadyExists) return;
 
+      const englishDayName = getEnglishDayName(dayName);
       const weekdayCode =
         Number(
           Object.keys(WEEKDAY_CODES).find(
-            (key) => WEEKDAY_CODES[Number(key)] === englishDayName
-          )
+            (key) => WEEKDAY_CODES[Number(key)] === englishDayName,
+          ),
         ) || 553560000;
+
       timeSlots.forEach((slot) => {
         const selectedSchedule = specificSchedules.find(
-          (s) => s.id === slot.ava_specificscheduleReferentialId
+          (s) => s.id === slot.ava_specificscheduleReferentialId,
         );
-        const newSlot: TimeSlot = {
-          TempId: slot.TempId,
+        newTimeSlots.push({
+          TempId: uuidv4(), // fresh ID per day
           ava_specificscheduleReferentialId:
             slot.ava_specificscheduleReferentialId,
           ava_starttime: selectedSchedule?.startTime ?? "",
           ava_endtime: selectedSchedule?.endTime ?? "",
           DaySliceId: slot.DaySliceId,
           DaySliceRank: slot.DaySliceRank,
-          isWorking: true,
+          isWorking: slot.isWorking,
           isKeyHolder: slot.isKeyHolder,
           weekID: formData.selectedDepartment,
           storeId: store?.id || "",
@@ -224,8 +246,7 @@ const sortedWeeks = useMemo(() => {
           IsUpdated: true,
           IsDeleted: false,
           IsCreated: true,
-        };
-        newTimeSlots.push(newSlot);
+        });
       });
     });
 
@@ -235,7 +256,7 @@ const sortedWeeks = useMemo(() => {
   const updateDaySlice = (
     id: string,
     daySliceID: string | null,
-    daySliceRank: number
+    daySliceRank: number,
   ) => {
     setTimeSlots((slots) =>
       slots.map((slot) =>
@@ -248,18 +269,23 @@ const sortedWeeks = useMemo(() => {
               IsUpdated: true,
               IsDeleted: slot.IsDeleted,
             }
-          : slot
-      )
+          : slot,
+      ),
     );
   };
-  
+
+    const handleIsWorkingToggle = (id: string, checked: boolean) => {
+    //console.log("handleIsWorkingToggle", id, checked);
+    updateTimeSlot(id, "isWorking", checked);
+  };
+
 
   const handleKeyHolderToggle = (id: string, checked: boolean) => {
     const slot = timeSlots.find((s) => s.TempId === id);
     if (!slot) return;
 
     const selectedSchedule = specificSchedules.find(
-      (s) => s.id === slot.ava_specificscheduleReferentialId
+      (s) => s.id === slot.ava_specificscheduleReferentialId,
     );
 
     // Only allow setting to true if the schedule supports key holders
@@ -282,9 +308,8 @@ const sortedWeeks = useMemo(() => {
       ) {
         errors.push(getTextLabel(LabelKeys.SCHEDULE_REQUIRED));
       }
-      
+
       if (
-        
         !isLunchTimeValid(
           slot.ava_specificscheduleReferentialId,
           slot.DaySliceId,
@@ -292,7 +317,7 @@ const sortedWeeks = useMemo(() => {
 
           daySlices,
           lunchTimes,
-          currentSpecificSchedules
+          currentSpecificSchedules,
         )
       ) {
         errors.push(getTextLabel(LabelKeys.LUNCH_TIME_CONFLICT));
@@ -303,12 +328,7 @@ const sortedWeeks = useMemo(() => {
       };
     });
     return status;
-  }, [
-    timeSlots,
-    daySlices,
-    lunchTimes,
-    currentSpecificSchedules
-  ]);
+  }, [timeSlots, daySlices, lunchTimes, currentSpecificSchedules]);
 
   const activeSlots = timeSlots.filter((slot) => !slot.IsDeleted);
   const selectAllOption = { value: "<SELECT_ALL>", label: "Select All" };
@@ -331,14 +351,14 @@ const sortedWeeks = useMemo(() => {
 
   const handleDayChange = (
     newValue: MultiValue<{ value: string; label: string }>,
-    actionMeta: any
+    actionMeta: any,
   ) => {
     const { action, option, removedValue } = actionMeta;
 
     if (action === "select-option" && option?.value === selectAllOption.value) {
       // User picked "Select All"
       const allOperationalDays = FULL_DAYS.slice(0, 7).filter(
-        (_, index) => operationalDays[index]
+        (_, index) => operationalDays[index],
       );
       setFormData((prev) => ({ ...prev, selectedDays: allOperationalDays }));
     } else if (
@@ -353,7 +373,7 @@ const sortedWeeks = useMemo(() => {
       // If "Select All" was active but user selects another individual day
       // Just keep all operational days (do nothing since all are already selected)
       const allOperationalDays = FULL_DAYS.slice(0, 7).filter(
-        (_, index) => operationalDays[index]
+        (_, index) => operationalDays[index],
       );
       setFormData((prev) => ({ ...prev, selectedDays: allOperationalDays }));
     } else if (action === "deselect-option" && isAllSelected) {
@@ -397,7 +417,7 @@ const sortedWeeks = useMemo(() => {
 
         <div className="TS-bulk-form-container">
           <div className="selectGroup">
-            { (
+            {
               <div className="TS-form-group">
                 <label className="TS-form-label">
                   {getTextLabel(LabelKeys.GRANULARITY_Week)} *
@@ -409,7 +429,7 @@ const sortedWeeks = useMemo(() => {
                           value: formData.selectedDepartment,
                           label:
                             sortedWeeks.find(
-                              (d) => d.id === formData.selectedDepartment
+                              (d) => d.id === formData.selectedDepartment,
                             )?.name || "",
                         }
                       : null
@@ -440,9 +460,7 @@ const sortedWeeks = useMemo(() => {
                   </span>
                 )}
               </div>
-            )}
-
-            
+            }
 
             {/* Days Selection */}
             <div className="TS-form-group">
@@ -489,8 +507,8 @@ const sortedWeeks = useMemo(() => {
                       backgroundColor: state.isSelected
                         ? "#ff710c"
                         : state.isFocused
-                        ? "#fff4ec"
-                        : "white",
+                          ? "#fff4ec"
+                          : "white",
                       color: state.isSelected ? "white" : "#212529",
                       "&:hover": {
                         backgroundColor: state.isSelected
@@ -559,7 +577,7 @@ const sortedWeeks = useMemo(() => {
                 const slotStatus = slotValidationStatus[slot.TempId];
                 const hasErrors = !slotStatus?.isValid;
                 const selectedSchedule = specificSchedules.find(
-                  (s) => s.id === slot.ava_specificscheduleReferentialId
+                  (s) => s.id === slot.ava_specificscheduleReferentialId,
                 );
                 const canBeKeyHolder =
                   selectedSchedule?.KeyHolderResponsability || false;
@@ -580,13 +598,13 @@ const sortedWeeks = useMemo(() => {
                                   specificSchedules.find(
                                     (s) =>
                                       s.id ===
-                                      slot.ava_specificscheduleReferentialId
+                                      slot.ava_specificscheduleReferentialId,
                                   )?.startTime || ""
                                 } - ${
                                   specificSchedules.find(
                                     (s) =>
                                       s.id ===
-                                      slot.ava_specificscheduleReferentialId
+                                      slot.ava_specificscheduleReferentialId,
                                   )?.endTime || ""
                                 }`,
                               }
@@ -595,7 +613,7 @@ const sortedWeeks = useMemo(() => {
                         onChange={(selectedOption) =>
                           handleScheduleChange(
                             slot.TempId,
-                            selectedOption?.value || ""
+                            selectedOption?.value || "",
                           )
                         }
                         options={specificSchedules.map((schedule) => ({
@@ -614,52 +632,51 @@ const sortedWeeks = useMemo(() => {
                         styles={selectStyles}
                       />
                     </div>
-                   
-                      <div className="TS-form-group">
-                        <Select
-                          value={
-                            slot.DaySliceId
-                              ? {
-                                  value: `${slot.DaySliceId}-${slot.DaySliceRank}`,
-                                  label:
-                                    daySlices.find(
-                                      (slice) =>
-                                        slice.id === slot.DaySliceId &&
-                                        slice.rank === slot.DaySliceRank
-                                    )?.name || "",
-                                }
-                              : null
-                          }
-                          onChange={(selectedOption) => {
-                            const slice = daySlices.find(
-                              (s) => s.tempId === selectedOption?.value
-                            );
-                            updateDaySlice(
-                              slot.TempId,
-                              slice?.id || null,
-                              slice?.rank || 0
-                            );
-                          }}
-                          options={[
-                            {
-                              value: "",
-                              label: getTextLabel(LabelKeys.NO_DAY_SLICE),
-                            },
-                            ...daySlices.map((slice) => ({
-                              value: slice.tempId,
-                              label: slice.name,
-                            })),
-                          ]}
-                          placeholder={getTextLabel(LabelKeys.SELECT_DAY_SLICE)}
-                          className="react-select-container BTS-SelectContainterForm"
-                          classNamePrefix="react-select"
-                          isSearchable={false}
-                          menuPortalTarget={document.body}
-                          styles={selectStyles}
-                        />
-                      </div>
-                    
-                  
+
+                    <div className="TS-form-group">
+                      <Select
+                        value={
+                          slot.DaySliceId
+                            ? {
+                                value: `${slot.DaySliceId}-${slot.DaySliceRank}`,
+                                label:
+                                  daySlices.find(
+                                    (slice) =>
+                                      slice.id === slot.DaySliceId &&
+                                      slice.rank === slot.DaySliceRank,
+                                  )?.name || "",
+                              }
+                            : null
+                        }
+                        onChange={(selectedOption) => {
+                          const slice = daySlices.find(
+                            (s) => s.tempId === selectedOption?.value,
+                          );
+                          updateDaySlice(
+                            slot.TempId,
+                            slice?.id || null,
+                            slice?.rank || 0,
+                          );
+                        }}
+                        options={[
+                          {
+                            value: "",
+                            label: getTextLabel(LabelKeys.NO_DAY_SLICE),
+                          },
+                          ...daySlices.map((slice) => ({
+                            value: slice.tempId,
+                            label: slice.name,
+                          })),
+                        ]}
+                        placeholder={getTextLabel(LabelKeys.SELECT_DAY_SLICE)}
+                        className="react-select-container BTS-SelectContainterForm"
+                        classNamePrefix="react-select"
+                        isSearchable={false}
+                        menuPortalTarget={document.body}
+                        styles={selectStyles}
+                      />
+                    </div>
+
                     {isKeyHolder && (
                       <div className="TS-form-group TS-keyholder-group">
                         <label className="TS-keyholder-label">
@@ -676,7 +693,7 @@ const sortedWeeks = useMemo(() => {
                             onChange={(e) =>
                               handleKeyHolderToggle(
                                 slot.TempId,
-                                e.target.checked
+                                e.target.checked,
                               )
                             }
                             disabled={!canBeKeyHolder}
@@ -685,7 +702,27 @@ const sortedWeeks = useMemo(() => {
                         </label>
                       </div>
                     )}
-                   
+                      <div className="TS-form-group TS-keyholder-group">
+                                          <label className="TS-keyholder-label">
+                                            {getTextLabel(LabelKeys.IS_WORKING)}
+                                          </label>
+                                          <label
+                                            className={`switch`}
+                                          >
+                                            <input
+                                              type="checkbox"
+                                              checked={slot.isWorking || false}
+                                              onChange={(e) =>
+                                                handleIsWorkingToggle(
+                                                   slot.TempId,
+                                                  e.target.checked,
+                                                )
+                                              }
+                                            />
+                                            <span className="slider round"></span>
+                                          </label>
+                                        </div>
+                                    
 
                     <button
                       onClick={() => removeTimeSlot(slot.TempId)}
@@ -714,10 +751,12 @@ const sortedWeeks = useMemo(() => {
               })}
           </div>
 
-          <button onClick={addTimeSlot} className="TS-btn-add">
-            <Plus size={18} />
-            {getTextLabel(LabelKeys.ADD_TIME_SLOT)}
-          </button>
+          {activeSlots.length < 1 && (
+            <button onClick={addTimeSlot} className="TS-btn-add">
+              <Plus size={18} />
+              {getTextLabel(LabelKeys.ADD_TIME_SLOT)}
+            </button>
+          )}
         </div>
 
         <div className="TS-modal-actions">

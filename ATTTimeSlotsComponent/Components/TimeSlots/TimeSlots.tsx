@@ -65,12 +65,12 @@ const [modalState, setModalState] = useState<{
   isOpen: boolean;
   day: string;
   week: Week | null;
-  timeSlot: TimeSlot | null;
-  onSave: (slot: TimeSlot) => void; 
+  timeSlot: TimeSlot[];
+  onSave: (slot: TimeSlot []) => void; 
 }>({
   isOpen: false,
   day: "",
-  timeSlot: null,
+  timeSlot: [],
   week: null,
   onSave: () => {},
 });
@@ -508,8 +508,8 @@ const [modalState, setModalState] = useState<{
           s.weekID === depId && s.day === localizedDayName && !s.IsDeleted
       );
 
-      if (daySlots.length === 0) return "red";
-
+      if (daySlots.length === 0 ) return "red";
+      if(!daySlots.some((s) => s.isWorking))  return "gray";
       const percentageValid = true; // isPercentageSumValid(daySlots);
       const lunchValid =
         daySlots.every((s) =>
@@ -595,16 +595,15 @@ const [modalState, setModalState] = useState<{
   (
     week: Week | null,
     dayName: string,
-    newSlot: TimeSlot  // ✅ single TimeSlot instead of TimeSlot[]
+    newSlots: TimeSlot[]  // ✅ array of TimeSlots instead of single TimeSlot
   ) => {
     setIsDirty(true);
+    
 
-    // Convert single slot to array for internal processing
-    const newSlots = [newSlot]; // ✅ wrap in array here
 
     const newSlotsMap = new Map();
     newSlots.forEach((s) => {
-      const key = s.id || s.TempId;
+      const key = s?.id || s?.TempId;
       if (key) newSlotsMap.set(key, s);
     });
 
@@ -657,18 +656,18 @@ const [modalState, setModalState] = useState<{
       .filter((s) => {
         return !currentTimeSlots.some(
           (existing) =>
-            (existing.id === s.id && s.id) ||
-            (existing.TempId === s.TempId && s.TempId)
+            (existing.id === s?.id && s?.id) ||
+            (existing.TempId === s?.TempId && s?.TempId)
         );
       })
       .map((s) => ({
         ...s,
-        departmentId: s.weekID ?? week?.id ?? "",
-        storeId: s.storeId ?? storeProp?.id ?? "",
+        departmentId: s?.weekID ?? week?.id ?? "",
+        storeId: s?.storeId ?? storeProp?.id ?? "",
         IsUpdated: true,
         IsCreated: true,
         TempId:
-          s.TempId ||
+          s?.TempId ||
           `slot-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
       }));
 
@@ -694,9 +693,9 @@ const [modalState, setModalState] = useState<{
       isOpen: true,
       day: dayName,
       week: week,
-      timeSlot: filtered[0] || null,
-      onSave: (newSlot: TimeSlot) => { // ✅ receives single TimeSlot
-        handleTimeSlotsSave(week, dayName, newSlot); // ✅ passes single slot directly
+      timeSlot: filtered,
+      onSave: (newSlot: TimeSlot[]) => { // ✅ receives array of TimeSlots
+        handleTimeSlotsSave(week, dayName, newSlot); // ✅ passes array of slots directly
       },
     });
   },
@@ -897,6 +896,7 @@ const [modalState, setModalState] = useState<{
         onClose={() => setBulkModalState({ isOpen: false })}
         weeks={weeksProp}
         store={storeProp}
+        currentTimeSlots={currentTimeSlots}  
         specificSchedules={specificSchedulesProp}
         daySlices={enhancedDaySlices}
         onSave={handleBulkSave}

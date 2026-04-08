@@ -37,7 +37,7 @@ const TimeSlotModal: React.FC<ExtendedTimeSlotModalProps> = ({
   isEdit,
   labels: labelsProp,
 }) => {
-  const [timeSlots, setTimeSlots] = useState<TimeSlot | null>(initialSlots);
+  const [timeSlots, setTimeSlots] = useState<TimeSlot[]>(initialSlots);
   const [validationErrors, setValidationErrors] = useState<
     Record<string, string>
   >({});
@@ -126,6 +126,7 @@ const TimeSlotModal: React.FC<ExtendedTimeSlotModalProps> = ({
       ava_endtime: specificSchedules[0]?.endTime || "",
       DaySliceId: null,
       DaySliceRank: null,
+      isWorking: true,
       weekID: week?.id || "",
       isKeyHolder: false,
       storeId: store?.id || "",
@@ -201,6 +202,12 @@ const TimeSlotModal: React.FC<ExtendedTimeSlotModalProps> = ({
       );
     }
   };
+  const handleIsWorkingToggle = (id: string, checked: boolean) => {
+    if (!isEdit) return;
+    //console.log("handleIsWorkingToggle", id, checked);
+    updateTimeSlot(id, "isWorking", checked);
+  };
+
 
   const handleKeyHolderToggle = (id: string, checked: boolean) => {
     if (!isEdit) return;
@@ -461,6 +468,31 @@ const TimeSlotModal: React.FC<ExtendedTimeSlotModalProps> = ({
                     </div>
                   )}
 
+                    <div className="TS-form-group TS-keyholder-group">
+                      <label className="TS-keyholder-label">
+                        {getTextLabel(LabelKeys.IS_WORKING)}
+                      </label>
+                      <label
+                        className={`switch ${
+                           !isEdit ? "disabled" : ""
+                        }`}
+                      >
+                        <input
+                          type="checkbox"
+                          checked={slot.isWorking || false}
+                          onChange={(e) =>
+                            handleIsWorkingToggle(
+                              slot.id ?? slot.TempId,
+                              e.target.checked,
+                            )
+                          }
+                          disabled={!isEdit}
+                        />
+                        <span className="slider round"></span>
+                      </label>
+                    </div>
+                
+
                  
 
                   {isEdit && (
@@ -492,7 +524,7 @@ const TimeSlotModal: React.FC<ExtendedTimeSlotModalProps> = ({
             })}
         </div>
 
-        {isEdit && (
+        {isEdit && activeSlots.length < 1 && (
           <button onClick={addTimeSlot} className="TS-btn-add">
             <Plus size={18} />
             {getTextLabel(LabelKeys.ADD_TIME_SLOT)}

@@ -380,7 +380,7 @@ export enum LabelKeys {
   SELECT_DAY_SLICE = "select_day_slice",
   NO_DAY_SLICE = "no_day_slice",
   KEY_HOLDER = "key_holder",
-  ASSIGNMENT_RATIO = "assignment_ratio",
+  IS_WORKING = "is_working",
 
   // Validation messages
   SCHEDULE_REQUIRED = "schedule_required",
@@ -436,7 +436,7 @@ export const DEFAULT_LABELS: Labels = {
   [LabelKeys.SELECT_DAY_SLICE]: "Select Day Slice",
   [LabelKeys.NO_DAY_SLICE]: "No day slice",
   [LabelKeys.KEY_HOLDER]: "Key Holder",
-  [LabelKeys.ASSIGNMENT_RATIO]: "Assignment Ratio",
+  [LabelKeys.IS_WORKING]: "Is Working",
   [LabelKeys.SCHEDULE_REQUIRED]: "Schedule is required",
   [LabelKeys.ASSIGNMENT_RATIO_INVALID]:
     "Assignment ratio must be between 0-100",

@@ -112,9 +112,9 @@ export interface TimeSlotModalProps {
   day: string;
   week: Week | null;
 
-  timeSlot: TimeSlot | null;
+  timeSlot: TimeSlot [];
   store: Store;
-  onSave: (slot: TimeSlot) => void;
+  onSave: (slot: TimeSlot[]) => void;
   //granularity: Granularity;
   specificSchedules: SpecificScheduleReferential[];
   daySlices: DaySlice[];
