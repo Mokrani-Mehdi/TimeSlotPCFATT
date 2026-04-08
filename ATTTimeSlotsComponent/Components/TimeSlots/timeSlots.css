@@ -1,0 +1,193 @@
+/* General Layout */
+.time-slots-container {
+  width: 100%;
+  background-color: white;
+  display: flex
+;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.header-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.header-title h2 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.header-days {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #4b5563;
+  margin-left: auto;
+}
+
+.header-day {
+  width: 2.5rem;
+  text-align: center;
+}
+
+.header-day.inactive {
+  color: #9ca3af;
+}
+
+/* Departments */
+.department {
+  background-color: #eff6ff; /* blue-50 */
+  border-radius: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.department-header {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1rem;
+}
+
+.department-name {
+  flex: 1;
+  font-weight: 500;
+  color: #111827;
+      text-align: left;
+    margin-left: 15px;
+       font-family: "Open Sans", sans-serif;
+    font-size: 12pt;
+    color: rgb(0, 0, 0);
+    font-weight: 600;
+    font-style: normal;
+    text-align: left;
+    padding: 5px;
+    line-height: 1.2;
+}
+
+.department-days {
+  display: flex;
+  gap: 0.5rem;
+      margin-left: auto;
+}
+
+.department-toggle {
+  width: 2.5rem;
+  display: flex;
+  justify-content: center;
+  margin-left: 10px;
+}
+
+.department-toggle button {
+  padding: 0.25rem;
+  border-radius: 0.25rem;
+}
+
+.department-toggle button:hover {
+  background-color: #dbeafe;
+}
+
+/* Skills */
+.skill-row {
+  /* display: flex; */
+  /* align-items: center; */
+  padding: 0.5rem 0 0.5rem 2rem;
+}
+
+.skill-name {
+  /* flex: 1; */
+  font-size: 0.875rem;
+  color: #4b5563;
+}
+
+.skill-days {
+  display: flex;
+  gap: 0.5rem;
+      margin-left: auto;
+    justify-content: space-between;
+    margin-right: 32px;
+}
+
+.skill-expand {
+  width: 2.5rem;
+  display: flex;
+  justify-content: center;
+}
+
+/* Day cell */
+.day-cell {
+  width: 2.5rem;
+  height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.25rem;
+  transition: background-color 0.2s ease;
+}
+
+.day-cell:hover {
+  background-color: #f3f4f6;
+}
+
+.day-cell.inactive svg {
+  color: #9ca3af;
+}
+
+.day-cell.active svg {
+  color: #f97316; /* orange-500 */
+}
+
+.btn-bulk {
+  width: 100%;
+  margin-top: 1rem;
+  padding: 0.75rem 0;
+  border: 1px solid #d1d5db;
+  background-color: rgb(138 138 155 / 69%);
+  border-radius: 0.5rem;
+  color: #4b5563;
+  transition: background-color 0.2s ease;
+  width: 50%;
+  /* margin: auto; */
+}
+
+.btn-bulk:hover {
+  background-color: #f9fafb;
+}
+
+.granularity-selector {
+  margin: 1rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  display: none;
+}
+
+.granularity-selector select {
+  padding: 0.5rem;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+
+
+
+.Title {
+font-family: "Open Sans", sans-serif;
+    font-size: 12pt;
+    color: rgb(0, 0, 0);
+    font-weight: bold;
+    font-style: normal;
+    text-align: left;
+    padding: 5px;
+    line-height: 1.2;
+
+}

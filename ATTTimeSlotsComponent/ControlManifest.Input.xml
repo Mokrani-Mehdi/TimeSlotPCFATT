@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<manifest>
+  <control namespace="ATTTimeSlotsComponent" constructor="ATTTimeSlotsComponent" version="1.0.38" display-name-key="ATTTimeSlotsComponent" description-key="ATTTimeSlotsComponent description" control-type="virtual">
+    <external-service-usage enabled="false"/>
+    <property name="specificSchedules" display-name-key="SpecificSchedules" description-key="Specific schedules data" of-type="Multiple" usage="input" required="true"/>
+    <property name="weeks" display-name-key="Weeks" description-key="Weeks data" of-type="Multiple" usage="input" required="true"/>
+    <property name="stores" display-name-key="Stores" description-key="Stores data" of-type="Multiple" usage="input" required="true"/>
+    <property name="daySlices" display-name-key="DaySlices" description-key="Day slices data" of-type="Multiple" usage="input" required="true"/>
+    <property name="lunchTimes" display-name-key="LunchTimes" description-key="Lunch times data" of-type="Multiple" usage="input" required="true"/>
+    <property name="rawTimeSlots" display-name-key="RawTimeSlots" description-key="Initial time slots data" of-type="Multiple" usage="input" required="true"/>
+    <property name="isKeyHolder" display-name-key="isKeyHolder" description-key="Indicates if the store is KeyHolder" of-type="TwoOptions" usage="input" required="true"/>
+    <property name="isEdit" display-name-key="IsEdit" description-key="Indicates if edit mode is enabled" of-type="TwoOptions" usage="input" required="true"/>
+    <property name="dayMappings" display-name-key="DayMappings" description-key="Day mappings for localization" of-type="SingleLine.Text" usage="input" required="false"/>
+    <property name="labels" display-name-key="labels" description-key="labels" of-type="SingleLine.Text" usage="input" required="true"/>
+    <property name="resetTrigger" display-name-key="Reset Trigger" description-key="Trigger to reset time slots" of-type="SingleLine.Text" usage="input" required="false"/>
+    <property name="closingDays" display-name-key="closingDays" description-key="closing Days data" of-type="Multiple" usage="input" required="true"/>
+    <property name="isDirty" display-name-key="IsDirty" description-key="Indicates if data has been modified" of-type="TwoOptions" usage="output" required="false"/>
+    <property name="containsErrors" display-name-key="ContainsErrors" description-key="Indicates if there are validation errors" of-type="TwoOptions" usage="output" required="false"/>
+    <property name="ErrorDetails" display-name-key="ErrorDetails" description-key="Indicates the Error Details" of-type="SingleLine.Text" usage="output" required="false"/>
+    <property name="updatedTimeSlots" display-name-key="UpdatedTimeSlots" description-key="UpdatedTimeSlots" of-type="SingleLine.Text" usage="output" required="false"/>
+    <property name="deletedTimeSlots" display-name-key="DeletedTimeSlots" description-key="DeletedTimeSlots" of-type="SingleLine.Text" usage="output" required="false"/>
+    <property name="allTimeSlots" display-name-key="AllTimeSlots" description-key="JSON string of all current time slots" of-type="SingleLine.Text" usage="output" required="false"/>
+    <resources>
+      <code path="index.ts" order="1"/>
+      <platform-library name="React" version="16.14.0"/>
+      <platform-library name="Fluent" version="9.46.2"/>
+    </resources>
+  </control>
+</manifest>

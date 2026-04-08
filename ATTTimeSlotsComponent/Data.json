@@ -1,0 +1,222 @@
+/*[
+    {
+        "HexColor": "#ffd9d9",
+        "id": "Semaine 1",
+        "name": "Semaine 1"
+    },
+    {
+        "HexColor": "#cce4f7",
+        "id": "Semaine 2",
+        "name": "Semaine 2"
+    },
+    {
+        "HexColor": "#e6e4f8",
+        "id": "Semaine 3",
+        "name": "Semaine 3"
+    },
+    {
+        "HexColor": "#e6e4f8",
+        "id": "Semaine 4",
+        "name": "Semaine 4"
+    }
+]
+
+
+[
+    {
+        "KeyHolderResponsability": false,
+        "ava_ampmendcode": 553560001,
+        "ava_ampmstartcode": 553560000,
+        "ava_endhourcode": 553560003,
+        "ava_endminutecode": 553560021,
+        "ava_endtime": "04:12 PM",
+        "ava_keyholderresponsabilitycode": 553560002,
+        "ava_name": "A",
+        "ava_specificschedulereferentialid": "29073e0c-c9ce-f011-bbd3-7ced8d5c6d76",
+        "ava_starthourcode": 553560007,
+        "ava_startminutecode": 553560000,
+        "ava_starttime": "08:00 AM",
+        "endTime": "04:12 PM",
+        "id": "29073e0c-c9ce-f011-bbd3-7ced8d5c6d76",
+        "name": "A",
+        "startTime": "08:00 AM",
+        "time": "08:00 AM - 04:12 PM"
+    },
+    {
+        "KeyHolderResponsability": false,
+        "ava_ampmendcode": null,
+        "ava_ampmstartcode": null,
+        "ava_endhourcode": null,
+        "ava_endminutecode": null,
+        "ava_endtime": "04:42 PM",
+        "ava_keyholderresponsabilitycode": null,
+        "ava_name": "B",
+        "ava_specificschedulereferentialid": "2b073e0c-c9ce-f011-bbd3-7ced8d5c6d76",
+        "ava_starthourcode": null,
+        "ava_startminutecode": null,
+        "ava_starttime": "08:30 AM",
+        "endTime": "04:42 PM",
+        "id": "2b073e0c-c9ce-f011-bbd3-7ced8d5c6d76",
+        "name": "B",
+        "startTime": "08:30 AM",
+        "time": "08:30 AM - 04:42 PM"
+    },
+    {
+        "KeyHolderResponsability": false,
+        "ava_ampmendcode": null,
+        "ava_ampmstartcode": null,
+        "ava_endhourcode": null,
+        "ava_endminutecode": null,
+        "ava_endtime": "06:30 PM",
+        "ava_keyholderresponsabilitycode": null,
+        "ava_name": "C",
+        "ava_specificschedulereferentialid": "2d073e0c-c9ce-f011-bbd3-7ced8d5c6d76",
+        "ava_starthourcode": null,
+        "ava_startminutecode": null,
+        "ava_starttime": "10:30 AM",
+        "endTime": "06:30 PM",
+        "id": "2d073e0c-c9ce-f011-bbd3-7ced8d5c6d76",
+        "name": "C",
+        "startTime": "10:30 AM",
+        "time": "10:30 AM - 06:30 PM"
+    },
+    {
+        "KeyHolderResponsability": false,
+        "ava_ampmendcode": null,
+        "ava_ampmstartcode": null,
+        "ava_endhourcode": null,
+        "ava_endminutecode": null,
+        "ava_endtime": "06:00 PM",
+        "ava_keyholderresponsabilitycode": null,
+        "ava_name": "D",
+        "ava_specificschedulereferentialid": "2f073e0c-c9ce-f011-bbd3-7ced8d5c6d76",
+        "ava_starthourcode": null,
+        "ava_startminutecode": null,
+        "ava_starttime": "09:50 AM",
+        "endTime": "06:00 PM",
+        "id": "2f073e0c-c9ce-f011-bbd3-7ced8d5c6d76",
+        "name": "D",
+        "startTime": "09:50 AM",
+        "time": "09:50 AM - 06:00 PM"
+    },
+    {
+        "KeyHolderResponsability": false,
+        "ava_ampmendcode": null,
+        "ava_ampmstartcode": null,
+        "ava_endhourcode": null,
+        "ava_endminutecode": null,
+        "ava_endtime": "06:30 PM",
+        "ava_keyholderresponsabilitycode": null,
+        "ava_name": "E",
+        "ava_specificschedulereferentialid": "31073e0c-c9ce-f011-bbd3-7ced8d5c6d76",
+        "ava_starthourcode": null,
+        "ava_startminutecode": null,
+        "ava_starttime": "10:10 AM",
+        "endTime": "06:30 PM",
+        "id": "31073e0c-c9ce-f011-bbd3-7ced8d5c6d76",
+        "name": "E",
+
+
+        "startTime": "10:10 AM",
+        "time": "10:10 AM - 06:30 PM"
+    }
+]
+
+[
+    {
+        "HexColor": "#edd4d5",
+        "id": "f3fb0c22-c8ce-f011-8543-6045bdf276c4",
+        "name": "BXL - BEAUTY"
+    },
+    {
+        "HexColor": "#cce4f7",
+        "id": "fbfb0c22-c8ce-f011-8543-6045bdf276c4",
+        "name": "BXL - Vente"
+    }
+]
+
+{
+    "id": "5720ef99-a796-e611-80f4-5065f38a4af1",
+    "name": "Bordeaux"
+}
+
+[
+    {
+        "DaySliceRank": 0,
+        "ToDelete": false,
+        "ava_daysliceid": "fbd1dbf6-5512-f111-8406-6045bd94c1b7",
+        "ava_name": "Matin",
+        "endLastLunch": "12:06:00.000",
+        "id": "fbd1dbf6-5512-f111-8406-6045bd94c1b7",
+        "name": "Matin",
+        "rank": 0,
+        "startFirstLunch": "12:06:00.000",
+        "tempId": "fbd1dbf6-5512-f111-8406-6045bd94c1b7-0"
+    }
+]
+
+[
+    {
+        "End": "01:00 PM",
+        "Start": "12:00 PM",
+        "daySlicesid": "fbd1dbf6-5512-f111-8406-6045bd94c1b7",
+        "id": "def51efa-5512-f111-8406-7ced8d11977d",
+        "name": "1",
+        "rank": 0
+    }
+]
+[
+    {
+        "Value": 553560006
+    }
+]*/
+
+
+
+
+
+
+//
+
+Table Group
+
+Name :string
+Description :string
+shop :lookup (shop entity)
+
+
+Table WeekType
+
+label :string
+HexColor :string
+order :number
+weekNumber :number
+
+
+Table RotationCycle
+
+Group :lookup (Group entity)
+RotationCycleNumber :number
+weekType :lookup (WeekType entity)
+
+
+
+
+Table DaySchedule
+
+weekType :lookup (WeekType entity)
+dayOfWeek :number
+isWorkingDay :boolean
+DaySlices :lookup (DaySlice entity)
+SpecificSchedules :lookup (SpecificSchedule entity)
+iskeyholderresponsability :boolean
+
+
+
+Table StaffFixedDayOffSchedule
+
+Table StaffFixedSchedule
+
+staffId : lookup (Staff)
+weekType : lookup (WeekType)
+fixedDayOffs : OptionSet (Week Days) multiple

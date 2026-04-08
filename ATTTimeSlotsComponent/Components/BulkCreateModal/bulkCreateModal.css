@@ -1,0 +1,148 @@
+.TS-day-checkbox {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+}
+
+.TS-days-grid {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-around;
+
+}
+.TS-bulk-form-container{
+  max-height: 90vh;
+}
+
+
+/* .{    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--ts-border-color);
+    border-radius: 6px;
+    font-size: 0.9rem;
+    background-color: var(--ts-bg-color);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    width: 100%; 
+    margin: auto;
+    font-family: var(--ts-font-sans);
+} */
+
+.react-select-container {
+  font-size: 14px;
+}
+
+.react-select__control {
+  transition: all 0.2s ease;
+}
+
+.react-select__control--is-focused {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
+}
+
+.react-select__multi-value {
+  background-color: #e5e7eb;
+  border-radius: 4px;
+}
+
+.react-select__multi-value__label {
+  color: #374151;
+  font-weight: 500;
+}
+
+.react-select__multi-value__remove:hover {
+  background-color: #ef4444;
+  color: white;
+}
+
+.react-select__placeholder {
+  color: #9ca3af;
+}
+
+.TS-error .react-select__control {
+  border-color: #ef4444 !important;
+}
+
+.TS-error .react-select__control:hover {
+  border-color: #ef4444 !important;
+}
+
+.TS-days-selection-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.TS-days-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.TS-btn-select-all,
+.TS-btn-clear-all {
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 4px;
+  border: 1px solid #d1d5db;
+  background-color: #f9fafb;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.TS-btn-select-all:hover {
+  background-color: #3b82f6;
+  color: white;
+  border-color: #3b82f6;
+}
+
+.TS-btn-clear-all:hover {
+  background-color: #ef4444;
+  color: white;
+  border-color: #ef4444;
+}
+
+.TS-inline-selects {
+  display: flex;
+  gap: 1rem; /* space between dropdowns */
+  margin-bottom: 1rem;
+}
+
+.TS-inline-selects .react-select-container {
+  flex: 1; /* make them equal width */
+  min-width: 150px; /* prevent too small on narrow screens */
+}
+
+.selectGroup{
+        display: flex
+;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+}
+
+.TS-form-group {
+    display: flex
+;
+    flex-direction: row !important;
+    min-width: 0;
+    align-items: center;
+    justify-content: space-between !important;
+}
+
+  .BTS-SelectContainter {
+margin-left: auto;
+    width: 80%;
+  } 
+
+  .BTS-days-actions{
+    display: none;
+  }
+
+  .react-select__menu,
+.react-select__menu-list,
+.react-select__option {
+  font-family: inherit !important;
+}
